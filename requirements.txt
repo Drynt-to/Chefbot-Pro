@@ -1,0 +1,19 @@
+# Core Dependencies
+streamlit==1.29.0
+
+# AI/ML Libraries
+openai>=1.0.0
+google-generativeai>=0.3.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Image Processing
+Pillow>=10.0.0
+
+# Environment Variables
+python-dotenv>=1.0.0
+
+# Utilities
+requests>=2.31.0

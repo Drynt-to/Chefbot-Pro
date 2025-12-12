@@ -1,0 +1,272 @@
+/* Import FontAwesome for Icons */
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+*,
+html,
+body,
+[class*="css"] {
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Prevent icons from losing their font family */
+.fa,
+.fas,
+.fab,
+.far,
+.fal,
+.fad,
+i[class*="fa-"] {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+}
+
+
+/* General Settings */
+body {
+    background-color: #F8F9FA;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Hide Streamlit Header/Footer */
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+header {
+    visibility: hidden;
+}
+
+/* Title Styling */
+.title-text {
+    font-size: 4.5rem;
+    font-weight: 800;
+    text-align: center;
+    color: #1E232F;
+    margin-bottom: 0px;
+}
+
+.title-pro {
+    color: #FF7F50;
+    /* Orange Color */
+}
+
+.subtitle-text {
+    text-align: center;
+    color: #666;
+    font-size: 1.7rem;
+    margin-bottom: 60px;
+}
+
+/* Badges Container */
+.badge-container {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin-bottom: 100px;
+}
+
+.badge-item {
+    color: #555;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.badge-icon {
+    color: #FF7F50;
+    margin-right: 5px;
+}
+
+/* Card Styling */
+.custom-card {
+    background-color: white;
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 0px 20px rgba(0.08, 0.08, 0.08, 0.08);
+    margin-bottom: 20px;
+    height: 100%;
+    border: 0px solid #f0f0f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.custom-card:hover {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+/* Main Action Cards (Start Cooking & Recipe Library) */
+.main-action-card {
+    background-color: white;
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 0px 20px rgba(0.08, 0.08, 0.08, 0.08);
+    margin-bottom: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 100%;
+    width: 600px;
+    border: 0px solid #f0f0f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.main-action-card:hover {
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+}
+
+.card-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.orange-icon {
+    background-color: #FFF2EB;
+    color: #FF7F50;
+}
+
+.dark-icon {
+    background-color: #EAECEF;
+    color: #1E232F;
+}
+
+.card-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1E232F;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    color: #666;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    min-height: 60px;
+}
+
+/* Button Styling Overrides */
+.stButton>button {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.stButton {
+    width: 100%;
+    background-color: transparent !important;
+}
+
+.primary-btn,
+.secondary-btn {
+    width: 100%;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: transparent !important;
+}
+
+/* Primary Button (Orange) */
+.primary-btn button {
+    background-color: #FF7F50 !important;
+    color: white !important;
+}
+
+.primary-btn button:hover {
+    background-color: #ff6329 !important;
+}
+
+/* Secondary Button (Dark) */
+.secondary-btn button {
+    background-color: #1E232F !important;
+    color: white !important;
+}
+
+.secondary-btn button:hover {
+    background-color: #0f1218 !important;
+}
+
+/* Feature Section Styling */
+.section-header {
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #1E232F;
+}
+
+.section-subtitle {
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Footer */
+.footer-section {
+    background-color: #000000;
+    padding: 40px;
+    margin-top: 80px;
+    color: black;
+    text-align: center;
+}
+
+/* Force Light Mode – ignore Chrome/OS dark mode */
+@media (prefers-color-scheme: dark) {
+
+    html,
+    body,
+    .main,
+    .block-container {
+        background-color: #F8F9FA !important;
+        color: #1E232F !important;
+    }
+}
+
+/* General override to stay light */
+html,
+body,
+.main,
+.block-container {
+    background-color: #F8F9FA !important;
+    color: #1E232F !important;
+}
+
+/* Card backgrounds */
+section,
+div,
+.stCard,
+.feature-card,
+.hero-card {
+    background-color: #FFFFFF !important;
+}
+
+/* Center and reduce gap between main action cards */
+.main .block-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+[data-testid="column"] {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+}
+
+/* Center the columns container */
+div[data-testid="stHorizontalBlock"] {
+    max-width: 1300px;
+    margin: 0 auto;
+    justify-content: center;
+}
