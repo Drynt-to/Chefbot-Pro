@@ -15,6 +15,8 @@ APP_LAYOUT = "wide"
 # API Keys (loaded from environment variables)
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+OLLAMA_MODEL = "llama3" # Atau model lain yang sudah Anda pull di Ollama
+OLLAMA_BASE_URL = "http://ollama-api.gpu1.petra.ac.id"
 
 # Paths
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))

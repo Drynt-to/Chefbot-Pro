@@ -1,107 +1,26 @@
 import streamlit as st
 import time
-import random
+# Import Agent dari file baru
+from agents.planner import PlannerAgent
+from agents.nutritionist import NutritionistAgent
+from agents.consultant import ConsultantAgent
 
-# ==== KONFIGURASI HALAMAN ====
-st.set_page_config(
-    page_title="Live Cooking - Chefbot Pro",
-    page_icon="🍳",
-    layout="wide",
-    initial_sidebar_state="collapsed"
-)
+# ... (Konfigurasi halaman & CSS tetap sama) ...
 
-# ==== 1. BACKEND AGENTS SIMULATION (MOCKUP) ====
-# Ini merepresentasikan logic yang berjalan di backend Anda nanti
+# ==== 1. BACKEND AGENTS INITIALIZATION ====
+# Tidak ada lagi definisi class di sini, langsung inisialisasi
+if 'agents_loaded' not in st.session_state:
+    st.session_state['planner'] = PlannerAgent()
+    st.session_state['nutritionist'] = NutritionistAgent()
+    st.session_state['consultant'] = ConsultantAgent()
+    st.session_state['agents_loaded'] = True
 
-class PlannerAgent:
-    """Agent yang bertanggung jawab menyusun langkah-langkah resep (Text Generation)"""
-    def generate_plan(self, dish_name):
-        # Simulasi output JSON dari LLM
-        return {
-            "title": f"Classic {dish_name}",
-            "prep_time": "15 mins",
-            "cook_time": "20 mins",
-            "total_steps": 6,
-            "steps": [
-                {
-                    "step": 1,
-                    "title": "Prep Ingredients",
-                    "instruction": "Chop the garlic finely. Slice the shallots and chili if using. Ensure your rice is cold (day-old rice is best).",
-                    "image": "https://images.unsplash.com/photo-1626804475297-411d8c66042d?q=80&w=2070&auto=format&fit=crop",
-                    "timer": 300
-                },
-                {
-                    "step": 2,
-                    "title": "Scramble the Eggs",
-                    "instruction": "Heat 1 tablespoon of cooking oil in your wok or large frying pan over medium-high heat. Crack the 3 eggs into a bowl, beat them lightly, then pour into the heated pan. Using a spatula, gently scramble the eggs until they're just set but still slightly creamy. Remove from heat and set aside on a plate.",
-                    "image": "https://images.unsplash.com/photo-1598155523122-38423bb4d693?q=80&w=1000&auto=format&fit=crop",
-                    "timer": 225 
-                },
-                {
-                    "step": 3,
-                    "title": "Sauté Aromatics",
-                    "instruction": "Add remaining oil to the wok. Sauté garlic and chili paste until fragrant (about 30 seconds). Be careful not to burn the garlic.",
-                    "image": "https://images.unsplash.com/photo-1604152135912-04a022e23696?q=80&w=1000&auto=format&fit=crop",
-                    "timer": 60
-                },
-                {
-                    "step": 4,
-                    "title": "Fry the Rice",
-                    "instruction": "Add the rice to the wok. Turn heat to high. Stir-fry constantly, breaking up any clumps with your spatula. Add soy sauce and seasoning.",
-                    "image": "https://images.unsplash.com/photo-1536304993881-ff000997bc50?q=80&w=1000&auto=format&fit=crop",
-                    "timer": 300
-                },
-                {
-                    "step": 5,
-                    "title": "Combine & Serve",
-                    "instruction": "Add the eggs back in. Toss everything together for another minute. Serve hot with kerupuk and sliced cucumber.",
-                    "image": "https://images.unsplash.com/photo-1603133872878-684f57da0498?q=80&w=1000&auto=format&fit=crop",
-                    "timer": 60
-                },
-                {
-                    "step": 6,
-                    "title": "Enjoy!",
-                    "instruction": "Your meal is ready. Take a photo and verify it with our AI Vision features!",
-                    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1000&auto=format&fit=crop",
-                    "timer": 0
-                }
-            ],
-            "ingredients": [
-                {"item": "2 cups cooked rice", "checked": True, "shop": None},
-                {"item": "3 eggs", "checked": False, "shop": ["Tokopedia", "Shopee"]},
-                {"item": "2 cloves garlic", "checked": False, "shop": None},
-                {"item": "2 tbsp soy sauce", "checked": False, "shop": ["Tokopedia", "Shopee"]},
-                {"item": "1 tbsp cooking oil", "checked": False, "shop": None}
-            ]
-        }
+planner = st.session_state['planner']
+nutritionist = st.session_state['nutritionist']
+consultant = st.session_state['consultant']
 
-class NutritionistAgent:
-    """Agent yang menghitung kalori dan makro"""
-    def calculate_macros(self, dish_name):
-        return {
-            "calories": 450,
-            "protein": "18g",
-            "carbs": "55g",
-            "fat": "15g",
-            "health_score": 8.5
-        }
-
-class ConsultantAgent:
-    """Agent chatbot context-aware untuk menjawab pertanyaan user"""
-    def answer(self, question, current_step_data):
-        # Disini logic AI akan membaca 'current_step_data' agar jawabannya relevan
-        responses = [
-            f"For the '{current_step_data['title']}', make sure the pan is hot enough before starting.",
-            "Great question! Usually, medium-high heat is best for this step.",
-            "If you don't have that ingredient, you can substitute it with a pinch of salt.",
-            "Just keep stirring until it looks golden brown!"
-        ]
-        return random.choice(responses)
-
-# Inisialisasi Agents
-planner = PlannerAgent()
-nutritionist = NutritionistAgent()
-consultant = ConsultantAgent()
+# ... (Sisa kode UI ke bawah TETAP SAMA persis) ...
+# ... (Bagian st.session_state['recipe_data'] = planner.generate_plan(dish_name) akan otomatis memanggil Ollama) ...
 
 # ==== 2. CSS STYLING (MATCHING DESIGN & FORCE LIGHT MODE) ====
 st.markdown("""
